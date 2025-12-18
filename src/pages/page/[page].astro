@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getAllPosts } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const POSTS_PER_PAGE = 6;
+  const allPosts = await getAllPosts();
+  const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+
+  const paths = [];
+  for (let i = 2; i <= totalPages; i++) {
+    paths.push({
+      params: { page: i.toString() },
+      props: {
+        page: i,
+        totalPages,
+        posts: allPosts.slice((i - 1) * POSTS_PER_PAGE, i * POSTS_PER_PAGE),
+      },
+    });
+  }
+
+  return paths;
+}
+
+const { page, totalPages, posts } = Astro.props;
+---
+
+<Layout>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+        Blog
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-400">
+        Thoughts, ideas, and learnings from my journey in technology and software development.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2">
+        <div class="space-y-6">
+          {posts.map((post) => (
+            <BlogCard
+              title={post.data.title}
+              slug={post.data.slug || post.slug}
+              description={post.data.description}
+              date={post.data.date}
+              categories={post.data.categories}
+              tags={post.data.tags}
+              readingTime={post.data.readingTime}
+            />
+          ))}
+        </div>
+
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+        />
+      </div>
+
+      <div class="lg:col-span-1">
+        <div class="sticky top-24">
+          <Sidebar />
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

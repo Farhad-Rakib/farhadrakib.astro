@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import { getAllTags } from '../../utils/posts';
+
+const tags = await getAllTags();
+---
+
+<Layout title="Tags - My Personal Blog" description="Browse posts by tag.">
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+      Tags
+    </h1>
+    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
+      Browse all posts organized by tag.
+    </p>
+
+    <div class="flex flex-wrap gap-3">
+      {tags.map((tagItem) => (
+        <a href={`/tags/${tagItem.tag.toLowerCase()}`}>
+          <Badge variant="default" class="text-base px-4 py-2 cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors">
+            {tagItem.tag} ({tagItem.count})
+          </Badge>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>

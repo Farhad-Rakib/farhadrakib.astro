@@ -1,0 +1,28 @@
+---
+import Navbar from '../components/Navbar.astro';
+import { getSiteConfig } from '../utils/config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const config = getSiteConfig();
+const { title = config.site.title, description = config.site.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen transition-colors">
+		<Navbar />
+		<slot />
+	</body>
+</html>

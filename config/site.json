@@ -1,0 +1,199 @@
+{
+  "site": {
+    "title": "My Personal Blog",
+    "description": "A place where I share my thoughts, ideas, and learnings about technology, programming, and life.",
+    "author": "Your Name",
+    "siteUrl": "https://yourdomain.com"
+  },
+  "navbar": {
+    "logo": "My Portfolio",
+    "menu": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "CV",
+        "href": "/cv"
+      },
+      {
+        "label": "Portfolio",
+        "href": "/portfolio"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      },
+      {
+        "label": "Tags",
+        "href": "/tags"
+      }
+    ]
+  },
+  "author": {
+    "name": "Your Name",
+    "bio": "Software developer, writer, and lifelong learner. Passionate about building great products and sharing knowledge with the community.",
+    "avatar": "/images/avatar.jpg",
+    "social": {
+      "github": "https://github.com/yourusername",
+      "linkedin": "https://linkedin.com/in/yourusername",
+      "twitter": "https://twitter.com/yourusername",
+      "email": "your.email@example.com"
+    }
+  },
+  "sidebar": {
+    "showBio": true,
+    "showCategories": true,
+    "showMostRead": true,
+    "showTags": true,
+    "showNewsletter": false
+  },
+  "categories": [
+    {
+      "name": "Technology",
+      "slug": "technology",
+      "description": "Posts about technology trends and insights"
+    },
+    {
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Coding tutorials and best practices"
+    },
+    {
+      "name": "Web Development",
+      "slug": "web-development",
+      "description": "Frontend and backend development topics"
+    },
+    {
+      "name": "Career",
+      "slug": "career",
+      "description": "Career advice and professional development"
+    },
+    {
+      "name": "Lifestyle",
+      "slug": "lifestyle",
+      "description": "Life, productivity, and personal growth"
+    }
+  ],
+  "theme": {
+    "defaultMode": "light",
+    "colors": {
+      "primary": "#2563eb",
+      "secondary": "#64748b",
+      "accent": "#0ea5e9"
+    }
+  },
+  "cv": {
+    "downloadUrl": "/cv.pdf",
+    "timeline": [
+      {
+        "title": "Senior Full Stack Developer",
+        "company": "Tech Company Inc.",
+        "location": "San Francisco, CA",
+        "period": "2022 - Present",
+        "description": "Leading development of cloud-based applications using React, Node.js, and AWS. Managing a team of 5 developers.",
+        "technologies": ["React", "Node.js", "TypeScript", "AWS", "Docker"]
+      },
+      {
+        "title": "Full Stack Developer",
+        "company": "StartUp Co.",
+        "location": "Remote",
+        "period": "2020 - 2022",
+        "description": "Developed and maintained web applications using modern JavaScript frameworks. Implemented CI/CD pipelines.",
+        "technologies": ["Vue.js", "Express", "MongoDB", "GitHub Actions"]
+      },
+      {
+        "title": "Frontend Developer",
+        "company": "Digital Agency",
+        "location": "New York, NY",
+        "period": "2018 - 2020",
+        "description": "Created responsive websites and web applications for various clients. Collaborated with designers and backend developers.",
+        "technologies": ["React", "HTML/CSS", "JavaScript", "REST APIs"]
+      },
+      {
+        "title": "Junior Developer",
+        "company": "Software Solutions Ltd.",
+        "location": "Boston, MA",
+        "period": "2016 - 2018",
+        "description": "Started career in web development. Worked on bug fixes and feature implementation for existing applications.",
+        "technologies": ["jQuery", "PHP", "MySQL", "Bootstrap"]
+      }
+    ],
+    "skills": [
+      {
+        "category": "Frontend Development",
+        "items": ["React", "Vue.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Sass"]
+      },
+      {
+        "category": "Backend Development",
+        "items": ["Node.js", "Express", "Python", "Django", "REST APIs", "GraphQL", "PostgreSQL", "MongoDB"]
+      },
+      {
+        "category": "DevOps & Tools",
+        "items": ["Docker", "AWS", "GitHub Actions", "CI/CD", "Git", "Linux", "Nginx"]
+      },
+      {
+        "category": "Soft Skills",
+        "items": ["Team Leadership", "Agile Methodology", "Problem Solving", "Code Review", "Mentoring"]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Master of Science in Computer Science",
+        "institution": "University of Technology",
+        "location": "Boston, MA",
+        "period": "2014 - 2016",
+        "description": "Specialized in Software Engineering and Distributed Systems. Graduated with honors.",
+        "achievements": ["GPA: 3.9/4.0", "Research in Cloud Computing", "Published 2 papers"]
+      },
+      {
+        "degree": "Bachelor of Science in Computer Science",
+        "institution": "State University",
+        "location": "New York, NY",
+        "period": "2010 - 2014",
+        "description": "Focus on Computer Science fundamentals, algorithms, and data structures.",
+        "achievements": ["GPA: 3.7/4.0", "Dean's List", "President of CS Club"]
+      }
+    ]
+  },
+  "portfolio": {
+    "projects": [
+      {
+        "title": "E-Commerce Platform",
+        "description": "A full-featured e-commerce platform with payment integration, inventory management, and admin dashboard.",
+        "image": "/images/projects/ecommerce.jpg",
+        "technologies": ["Next.js", "Stripe", "PostgreSQL", "Tailwind CSS"],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/yourusername/ecommerce",
+        "featured": true
+      },
+      {
+        "title": "Task Management App",
+        "description": "Collaborative task management application with real-time updates and team features.",
+        "image": "/images/projects/taskapp.jpg",
+        "technologies": ["React", "Firebase", "Material-UI"],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/yourusername/taskapp",
+        "featured": true
+      },
+      {
+        "title": "Weather Dashboard",
+        "description": "Real-time weather dashboard with forecasts, maps, and historical data visualization.",
+        "image": "/images/projects/weather.jpg",
+        "technologies": ["Vue.js", "Chart.js", "OpenWeather API"],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/yourusername/weather",
+        "featured": false
+      },
+      {
+        "title": "Blog CMS",
+        "description": "Content management system for blogs with markdown support and SEO optimization.",
+        "image": "/images/projects/cms.jpg",
+        "technologies": ["Astro", "MDX", "Tailwind CSS"],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/yourusername/cms",
+        "featured": false
+      }
+    ]
+  }
+}

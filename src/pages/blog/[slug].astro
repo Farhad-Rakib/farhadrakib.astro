@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Badge from '../../components/Badge.astro';
+import { formatDate } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.data.slug || post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <article class="lg:col-span-2">
+        <header class="mb-8">
+          <div class="mb-4">
+            <a
+              href="/blog"
+              class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium"
+            >
+              ← Back to Blog
+            </a>
+          </div>
+
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            {post.data.title}
+          </h1>
+
+          <p class="text-xl text-gray-600 dark:text-gray-400 mb-6">
+            {post.data.description}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-6">
+            <time datetime={post.data.date}>
+              {formatDate(post.data.date)}
+            </time>
+            <span>•</span>
+            <span>{post.data.readingTime}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            {post.data.categories.map((category: string) => (
+              <Badge variant="primary">{category}</Badge>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap gap-2 pb-6 border-b border-gray-200 dark:border-gray-700">
+            {post.data.tags.map((tag: string) => (
+              <a href={`/tags/${tag.toLowerCase()}`}>
+                <Badge variant="default" class="cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors">
+                  #{tag}
+                </Badge>
+              </a>
+            ))}
+          </div>
+        </header>
+
+        <div class="prose prose-lg prose-slate dark:prose-invert max-w-none
+                    prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-white
+                    prose-p:text-gray-700 dark:prose-p:text-gray-300
+                    prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
+                    prose-strong:text-gray-900 dark:prose-strong:text-white
+                    prose-code:text-blue-600 dark:prose-code:text-blue-400 prose-code:bg-gray-100 dark:prose-code:bg-gray-800 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:before:content-[''] prose-code:after:content-['']
+                    prose-pre:bg-gray-900 dark:prose-pre:bg-gray-950 prose-pre:border prose-pre:border-gray-800
+                    prose-ul:text-gray-700 dark:prose-ul:text-gray-300
+                    prose-ol:text-gray-700 dark:prose-ol:text-gray-300
+                    prose-li:text-gray-700 dark:prose-li:text-gray-300
+                    prose-blockquote:border-blue-500 prose-blockquote:text-gray-700 dark:prose-blockquote:text-gray-300">
+          <Content />
+        </div>
+
+        <footer class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+          <div class="flex justify-between">
+            <a
+              href="/blog"
+              class="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+            >
+              ← Back to all posts
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <div class="lg:col-span-1">
+        <div class="sticky top-24">
+          <Sidebar />
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  article pre {
+    padding: 1.5rem;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+  }
+
+  article pre code {
+    background: transparent !important;
+    padding: 0 !important;
+    color: inherit;
+  }
+
+  article code {
+    font-size: 0.9em;
+  }
+
+  article h1 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  article h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  article h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  article p {
+    margin-bottom: 1.25rem;
+    line-height: 1.75;
+  }
+
+  article ul, article ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  article li {
+    margin-bottom: 0.5rem;
+  }
+</style>

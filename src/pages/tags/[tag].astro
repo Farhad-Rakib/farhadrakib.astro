@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getAllTags, getPostsByTag } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return tags.map((tagItem) => ({
+    params: { tag: tagItem.tag.toLowerCase() },
+  }));
+}
+
+const { tag } = Astro.params;
+const posts = await getPostsByTag(tag);
+const tagName = posts[0]?.data.tags.find(
+  (t: string) => t.toLowerCase() === tag.toLowerCase()
+) || tag;
+---
+
+<Layout title={`${tagName} - Tags`} description={`Posts tagged with ${tagName}.`}>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <a
+        href="/tags"
+        class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium mb-4 inline-block"
+      >
+        ← Back to Tags
+      </a>
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+        #{tagName}
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-400">
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'} with this tag
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {posts.map((post) => (
+        <BlogCard
+          title={post.data.title}
+          slug={post.data.slug || post.slug}
+          description={post.data.description}
+          date={post.data.date}
+          categories={post.data.categories}
+          tags={post.data.tags}
+          readingTime={post.data.readingTime}
+        />
+      ))}
+    </div>
+  </main>
+</Layout>

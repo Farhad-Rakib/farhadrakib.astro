@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getAllCategories, getPostsByCategory } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const categories = await getAllCategories();
+  return categories.map((category) => ({
+    params: { category: category.toLowerCase() },
+  }));
+}
+
+const { category } = Astro.params;
+const posts = await getPostsByCategory(category);
+const categoryName = posts[0]?.data.categories.find(
+  (cat: string) => cat.toLowerCase() === category.toLowerCase()
+) || category;
+---
+
+<Layout title={`${categoryName} - Categories`} description={`Posts in the ${categoryName} category.`}>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <a
+        href="/categories"
+        class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium mb-4 inline-block"
+      >
+        ← Back to Categories
+      </a>
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+        {categoryName}
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-400">
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'} in this category
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {posts.map((post) => (
+        <BlogCard
+          title={post.data.title}
+          slug={post.data.slug || post.slug}
+          description={post.data.description}
+          date={post.data.date}
+          categories={post.data.categories}
+          tags={post.data.tags}
+          readingTime={post.data.readingTime}
+        />
+      ))}
+    </div>
+  </main>
+</Layout>
